@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Dev Card Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="container">
+        <h1>GitHub Dev Card Generator</h1>
+        <p>Create a beautiful summary of your GitHub profile.</p>
+        
+        <div class="input-group">
+            <input type="text" id="username" placeholder="Enter GitHub Username">
+            <button onclick="generateCard()">Generate Card</button>
+        </div>
+
+        <div id="card-display" class="card-display">
+            <!-- Loading Spinner -->
+            <div id="loading-spinner" class="spinner-container" style="display: none;">
+                <div class="spinner"></div>
+                <p>Generating Dev Card...</p>
+            </div>
+
+            <!-- The generated card will appear here -->
+            <div id="card-content" style="display: none;">
+                <img id="card-avatar" src="" alt="Avatar" class="avatar">
+                <h2 id="card-name"></h2>
+                <p id="card-username"></p>
+                <p id="card-bio"></p>
+                <div class="stats-container">
+                    <span id="card-followers"></span>
+                    <span id="card-repos"></span>
+                </div>
+                <div id="card-skills" class="skills-container"></div>
+                
+                <div class="social-actions">
+                    <button id="copy-btn" class="secondary-btn" onclick="copyCardLink()">🔗 Copy Link</button>
+                    <button id="share-linkedin" class="secondary-btn linkedin" onclick="shareOnLinkedIn()">in Share</button>
+                    <button id="download-btn" class="secondary-btn" onclick="downloadCard()">💾 Download PNG</button>
+                    <button id="visit-btn" class="secondary-btn" onclick="visitGitHubProfile()">👤 Visit Profile</button>
+                </div>
+            </div>
+            <p id="status-message">Enter a username to get started.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
